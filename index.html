@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>分组发圈求生</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="app">
+    <header class="hud">
+      <div class="hud-row">
+        <div class="pill timer">剩余 <span id="timeText">30.0</span>s</div>
+        <div class="pill score">得分 <span id="scoreText">0</span></div>
+        <div class="pill combo">连击 <span id="comboText">0</span></div>
+      </div>
+      <div class="best-line">最佳分 <span id="bestText">0</span></div>
+    </header>
+
+    <section class="risk-board">
+      <h2>风险雷达</h2>
+      <div class="risk-item">
+        <span>老板</span>
+        <div class="risk-track"><i id="risk-boss"></i></div>
+        <b id="risk-boss-text">0</b>
+      </div>
+      <div class="risk-item">
+        <span>家人</span>
+        <div class="risk-track"><i id="risk-family"></i></div>
+        <b id="risk-family-text">0</b>
+      </div>
+      <div class="risk-item">
+        <span>前任</span>
+        <div class="risk-track"><i id="risk-ex"></i></div>
+        <b id="risk-ex-text">0</b>
+      </div>
+      <div class="risk-item">
+        <span>同事</span>
+        <div class="risk-track"><i id="risk-coworker"></i></div>
+        <b id="risk-coworker-text">0</b>
+      </div>
+    </section>
+
+    <main class="card-wrap">
+      <div id="eventBanner" class="event-banner" aria-live="polite"></div>
+      <article id="postCard" class="post-card">
+        <p id="cardText">准备开局</p>
+        <small id="cardHint">30 秒内快速分组，别翻车。</small>
+      </article>
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+    </main>
+
+    <footer class="actions">
+      <button class="action all" data-group="public">所有人可见</button>
+      <button class="action friends" data-group="friends">朋友可见</button>
+      <button class="action self" data-group="self">仅自己</button>
+    </footer>
+  </div>
+
+  <section id="startPanel" class="panel active">
+    <div class="panel-card">
+      <h1>分组发圈求生</h1>
+      <p>30 秒把朋友圈丢进正确分组，手滑一次直接社死。</p>
+      <button id="startBtn" class="main-btn">开始冲分</button>
+    </div>
+  </section>
+
+  <section id="resultPanel" class="panel">
+    <div class="panel-card result">
+      <h2 id="resultTitle">本局结算</h2>
+      <p id="resultDesc"></p>
+      <div class="result-grid">
+        <div><span>得分</span><b id="resultScore">0</b></div>
+        <div><span>最高连击</span><b id="resultCombo">0</b></div>
+        <div><span>存活</span><b id="resultTime">0s</b></div>
+        <div><span>最佳分</span><b id="resultBest">0</b></div>
+      </div>
+      <textarea id="shareText" readonly></textarea>
+      <div class="result-actions">
+        <button id="copyBtn" class="main-btn ghost">复制战绩文案</button>
+        <button id="restartBtn" class="main-btn">再来一局</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
